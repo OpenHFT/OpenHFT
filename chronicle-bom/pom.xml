@@ -95,7 +95,7 @@
             <dependency>
                 <groupId>net.openhft</groupId>
                 <artifactId>chronicle-bytes</artifactId>
-                <version>2026.5-SNAPSHOT</version>
+                <version>2026.4</version>
             </dependency>
 
             <dependency>
