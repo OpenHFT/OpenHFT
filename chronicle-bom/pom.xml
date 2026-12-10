@@ -52,14 +52,14 @@
         <posix.version>2026.2</posix.version>
         <chronicle.analytics.version>2026.2</chronicle.analytics.version>
         <chronicle.threads.version>2026.5</chronicle.threads.version>
-        <chronicle.bytes.version>2026.4</chronicle.bytes.version>
+        <chronicle.bytes.version>2026.5</chronicle.bytes.version>
         <chronicle.values.version>2026.2</chronicle.values.version>
         <chronicle.wire.version>2026.11</chronicle.wire.version>
         <chronicle.algorithms.version>2026.2</chronicle.algorithms.version>
         <chronicle.map.version>2026.2</chronicle.map.version>
         <chronicle.fix.tr.sbe.version>2.27ea1</chronicle.fix.tr.sbe.version>
         <jlbh.version>2026.2</jlbh.version>
-        <affinity.version>2026.2</affinity.version>
+        <affinity.version>2026.3-SNAPSHOT</affinity.version>
         <compiler.version>2026.2</compiler.version>
         <assertions.enabled.version>1.0.0</assertions.enabled.version>
         <assertions.disabled.version>1.0.0</assertions.disabled.version>
