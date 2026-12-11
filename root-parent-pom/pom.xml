@@ -518,10 +518,34 @@
         <profile>
             <id>java17</id>
             <activation>
-                <jdk>[17,25)</jdk>
+                <jdk>[17,24)</jdk>
             </activation>
             <properties>
-                <!-- Required JVM args for Java 17-24 -->
+                <!-- Required JVM args for Java 17-23 -->
+                <!-- No enable-native-access here: Azul Zing 17 rejects it, and JNI is restricted only from Java 24 (JEP 472). -->
+                <jvm.requiredArgs>
+                    --add-exports=java.base/jdk.internal.misc=ALL-UNNAMED
+                    --add-exports=java.base/jdk.internal.ref=ALL-UNNAMED
+                    --add-exports=java.base/jdk.internal.util=ALL-UNNAMED
+                    --add-exports=java.base/sun.nio.ch=ALL-UNNAMED
+                    --add-exports=jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED
+                    --add-exports=jdk.unsupported/sun.misc=ALL-UNNAMED
+                    --add-opens=java.base/java.io=ALL-UNNAMED
+                    --add-opens=java.base/java.lang=ALL-UNNAMED
+                    --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
+                    --add-opens=java.base/java.util=ALL-UNNAMED
+                    --add-opens=jdk.compiler/com.sun.tools.javac=ALL-UNNAMED
+                    --add-opens=java.base/java.nio.channels.spi=ALL-UNNAMED
+                </jvm.requiredArgs>
+            </properties>
+        </profile>
+        <profile>
+            <id>java24</id>
+            <activation>
+                <jdk>[24,25)</jdk>
+            </activation>
+            <properties>
+                <!-- Required JVM args for Java 24 -->
                 <jvm.requiredArgs>
                     --add-exports=java.base/jdk.internal.misc=ALL-UNNAMED
                     --add-exports=java.base/jdk.internal.ref=ALL-UNNAMED
