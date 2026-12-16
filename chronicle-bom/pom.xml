@@ -58,19 +58,19 @@
             <dependency>
                 <groupId>net.openhft</groupId>
                 <artifactId>chronicle-test-framework</artifactId>
-                <version>2026.2</version>
+                <version>2026.3-SNAPSHOT</version>
             </dependency>
 
             <dependency>
                 <groupId>net.openhft</groupId>
                 <artifactId>posix</artifactId>
-                <version>2026.2</version>
+                <version>2026.3-SNAPSHOT</version>
             </dependency>
 
             <dependency>
                 <groupId>net.openhft</groupId>
                 <artifactId>chronicle-analytics</artifactId>
-                <version>2026.2</version>
+                <version>2026.3-SNAPSHOT</version>
             </dependency>
 
             <dependency>
@@ -682,7 +682,7 @@
             <dependency>
                 <groupId>net.openhft</groupId>
                 <artifactId>compiler</artifactId>
-                <version>2026.2</version>
+                <version>2026.3-SNAPSHOT</version>
             </dependency>
 
             <dependency>
@@ -908,7 +908,7 @@
             <dependency>
                 <groupId>net.openhft</groupId>
                 <artifactId>zero-allocation-hashing</artifactId>
-                <version>2026.0</version>
+                <version>2026.1-SNAPSHOT</version>
             </dependency>
 
         </dependencies>
