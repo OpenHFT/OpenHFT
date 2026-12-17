@@ -20,6 +20,11 @@ def main():
     args = parser.parse_args()
     source = ET.parse(BOM).getroot()
     version = source.findtext('m:version', namespaces=NS)
+    defaults = {p.tag.split('}')[-1]: p.text for p in source.find('m:properties', NS)}
+    profile = source.find("m:profiles/m:profile[m:id='build-all-snapshots']/m:properties", NS)
+    snapshots = {p.tag.split('}')[-1]: p.text for p in profile}
+    assert snapshots['posix.version'] == '2026.4-SNAPSHOT'
+    assert snapshots['chronicle.bytes.version'] == '2026.6-SNAPSHOT'
     staged_version = '0-build-all-check-' + uuid.uuid4().hex + '-SNAPSHOT'
     work_root = BOM.parent / 'target' / 'consumer-checks'
     work_root.mkdir(parents=True, exist_ok=True)
@@ -69,13 +74,20 @@ def main():
                 assert managed[(artifact, 'jar')] == '1.0.0', (label, artifact, managed[(artifact, 'jar')])
             queue = managed[('chronicle-queue', 'jar')]
             assert queue == managed[('chronicle-queue', 'test-jar')], (label, 'Queue main/test mismatch')
+            selected = defaults.copy()
+            if label in ('true', 'override'):
+                selected.update(snapshots)
             if label == 'override':
-                assert queue == '999-local-control', queue
-            else:
-                for artifact in ['chronicle-core', 'chronicle-bytes', 'chronicle-threads',
-                                 'chronicle-wire', 'chronicle-queue', 'chronicle-queue-enterprise']:
-                    selected = managed[(artifact, 'jar')]
-                    assert selected.endswith('-SNAPSHOT') == (label == 'true'), (label, artifact, selected)
+                selected['chronicle.queue.version'] = '999-local-control'
+            checked = set()
+            for dep in source.findall('m:dependencyManagement/m:dependencies/m:dependency', NS):
+                prop = dep.findtext('m:version', '', NS)[2:-1]
+                if prop not in snapshots:
+                    continue
+                key = (dep.findtext('m:artifactId', namespaces=NS), dep.findtext('m:type', 'jar', NS))
+                assert managed[key] == selected[prop], (label, key, selected[prop], managed[key])
+                checked.add(prop)
+            assert checked == set(snapshots), ('Unused source versions', set(snapshots) - checked)
             results[label] = queue
             print(label + ' PASS: Queue main/test ' + queue, flush=True)
         assert results['default'] == results['false']
