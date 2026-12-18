@@ -33,7 +33,7 @@
     </description>
     <properties>
         <chronicle.network.version>2026.5</chronicle.network.version>
-        <chronicle.queue.version>2026.9</chronicle.queue.version>
+        <chronicle.queue.version>2026.10-SNAPSHOT</chronicle.queue.version>
         <chronicle.zero.version>2026.1</chronicle.zero.version>
         <chronicle.wire.enterprise.version>2026.1</chronicle.wire.enterprise.version>
         <chronicle.queue.enterprise.version>2026.6</chronicle.queue.enterprise.version>
@@ -89,7 +89,7 @@
             <dependency>
                 <groupId>net.openhft</groupId>
                 <artifactId>chronicle-threads</artifactId>
-                <version>2026.5</version>
+                <version>2026.6-SNAPSHOT</version>
             </dependency>
 
             <dependency>
@@ -101,13 +101,13 @@
             <dependency>
                 <groupId>net.openhft</groupId>
                 <artifactId>chronicle-values</artifactId>
-                <version>2026.2</version>
+                <version>2026.3-SNAPSHOT</version>
             </dependency>
 
             <dependency>
                 <groupId>net.openhft</groupId>
                 <artifactId>chronicle-wire</artifactId>
-                <version>2026.11</version>
+                <version>2026.12-SNAPSHOT</version>
             </dependency>
 
             <dependency>
@@ -126,13 +126,13 @@
             <dependency>
                 <groupId>net.openhft</groupId>
                 <artifactId>chronicle-algorithms</artifactId>
-                <version>2026.2</version>
+                <version>2026.3-SNAPSHOT</version>
             </dependency>
 
             <dependency>
                 <groupId>net.openhft</groupId>
                 <artifactId>chronicle-map</artifactId>
-                <version>2026.2</version>
+                <version>2026.3-SNAPSHOT</version>
             </dependency>
 
             <dependency>
@@ -670,7 +670,7 @@
             <dependency>
                 <groupId>net.openhft</groupId>
                 <artifactId>jlbh</artifactId>
-                <version>2026.2</version>
+                <version>2026.3-SNAPSHOT</version>
             </dependency>
 
             <dependency>
